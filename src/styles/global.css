@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ffb876;
+  --color-on-primary: #4b2800;
+  --color-primary-container: #d98324;
+  --color-surface: #14140b;
+  --color-surface-dim: #0f0e07;
+  --color-surface-low: #1d1c13;
+  --color-surface-container: #212017;
+  --color-surface-high: #2b2a20;
+  --color-surface-highest: #36352b;
+  --color-surface-variant: #36352b;
+  --color-surface-bright: #3b392f;
+  --color-on-surface: #e7e3d3;
+  --color-on-surface-variant: #d9c2b1;
+  --color-outline: #a18d7d;
+  --color-outline-variant: #544436;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-inverse-surface: #e7e3d3;
+  --color-inverse-on-surface: #323127;
+
+  --font-family-display: 'Anton', system-ui, sans-serif;
+  --font-family-body: 'Work Sans', system-ui, sans-serif;
+  --font-family-mono: 'JetBrains Mono', monospace;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.heading-display {
+  font-family: var(--font-family-display);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.heading-xl {
+  font-family: var(--font-family-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.heading-lg {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.heading-md {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.label-mono {
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ===== PIRCA SHAPES ===== */
+.clip-pirca {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 90%,
+    95% 100%, 90% 95%, 85% 100%, 80% 92%, 75% 100%,
+    70% 94%, 65% 100%, 60% 95%, 55% 100%, 50% 90%,
+    45% 100%, 40% 96%, 35% 100%, 30% 93%, 25% 100%,
+    20% 95%, 15% 100%, 10% 90%, 5% 100%, 0 95%
+  );
+}
+
+.clip-pirca-top {
+  clip-path: polygon(
+    0 10%, 5% 0, 10% 8%, 15% 0, 20% 6%, 25% 0, 30% 9%,
+    35% 0, 40% 5%, 45% 0, 50% 10%, 55% 0, 60% 7%, 65% 0,
+    70% 8%, 75% 0, 80% 5%, 85% 0, 90% 9%, 95% 0, 100% 5%,
+    100% 100%, 0 100%
+  );
+}
+
+/* ===== DIVIDER ===== */
+.pirca-divider {
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-outline-variant),
+    var(--color-outline-variant) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* ===== NOISE OVERLAY ===== */
+.bg-noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* ===== NAV SCROLL STATE ===== */
+#main-nav {
+  background: transparent;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+#main-nav.scrolled {
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+/* ===== CARD IMAGE HOVER ===== */
+.img-grayscale {
+  filter: grayscale(0.6);
+  transition: filter 0.5s ease;
+}
+.img-grayscale:hover {
+  filter: grayscale(0);
+}
+
+/* ===== FADE-IN (clase base para GSAP) ===== */
+.fade-in {
+  opacity: 1;
+}

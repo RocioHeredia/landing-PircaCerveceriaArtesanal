@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.png';
+import heroImg from '../assets/images/screenshot11.jpeg';
+---
+
+<section
+  class="relative w-full h-screen bg-surface-dim flex items-center justify-center overflow-hidden clip-pirca"
+>
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <Image
+      src={heroImg}
+      alt=""
+      loading="eager"
+      class="w-full h-full object-cover object-center opacity-50"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+  </div>
+
+  <!-- Noise overlay -->
+  <div class="absolute inset-0 z-[1] bg-noise pointer-events-none"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-4 md:px-16 flex flex-col items-center gap-6 mt-12 md:mt-0">
+
+    <span class="label-mono text-on-surface-variant tracking-widest fade-in">
+      Mendoza, Argentina
+    </span>
+
+    <h1 class="heading-display text-primary drop-shadow-md fade-in">
+      Nacida en el Aconcagua
+    </h1>
+
+    <p class="text-on-surface/80 text-lg md:text-xl max-w-lg leading-relaxed tracking-wide fade-in">
+      Cervecería artesanal de montaña. Elaborada con la pureza del agua de deshielo y la fuerza de la tierra mendocina.
+    </p>
+
+    <div class="flex gap-4 mt-2 fade-in">
+      <a
+        href="#cervezas"
+        class="label-mono text-primary px-6 py-3 border-2 border-primary rounded hover:bg-primary hover:text-on-primary transition-all"
+      >
+        Conocé las Cervezas
+      </a>
+      <a
+        href="#reserva"
+        class="label-mono text-primary px-6 py-3 border-2 border-primary rounded hover:bg-primary hover:text-on-primary transition-all"
+      >
+        Hace Tu Reservá
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+import { sucursales } from '../data/sucursales';
+---
+
+<section
+  class="py-28 md:py-36 px-4 md:px-16 bg-surface-low relative clip-pirca-top"
+  id="sucursales"
+>
+  <div class="absolute inset-0 bg-noise pointer-events-none" aria-hidden="true"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+
+    <div class="flex items-center gap-4 mb-14 fade-in">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="text-primary shrink-0" aria-hidden="true">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+      </svg>
+      <h2 class="heading-xl text-on-surface">Nuestras Sucursales</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        sucursales.map((s) => (
+          <article class="bg-surface-container border border-outline-variant flex flex-col relative fade-in">
+            {s.badge && (
+              <div class="absolute top-0 right-0 bg-primary text-on-primary label-mono px-3 py-1 z-10">
+                {s.badge}
+              </div>
+            )}
+
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="heading-md text-primary mb-1">{s.nombre}</h3>
+              <p class="label-mono text-on-surface mb-5">
+                {s.direccion}, {s.ciudad}
+              </p>
+
+              <div class="space-y-2 border-t border-outline-variant pt-4 mb-4">
+                {s.horarios.map((h) => (
+                  <div class="flex justify-between gap-2">
+                    <span class="label-mono text-on-surface-variant text-[11px]">{h.dias}</span>
+                    <span class="label-mono text-on-surface text-[11px] text-right">{h.horario}</span>
+                  </div>
+                ))}
+              </div>
+
+              <p class="text-on-surface-variant text-sm leading-relaxed mt-auto">{s.perfil}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+  </div>
+</section>

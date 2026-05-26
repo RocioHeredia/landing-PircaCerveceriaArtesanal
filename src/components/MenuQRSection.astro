@@ -1,0 +1,53 @@
+---
+const features = [
+  { label: 'Carta Digital', icon: 'menu' },
+  { label: 'Llamar Mozo', icon: 'bell' },
+  { label: 'Red Wi-Fi', icon: 'wifi' },
+];
+---
+
+<section class="py-20 md:py-28 px-4 md:px-16 bg-surface" id="menuqr">
+  <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-14 items-center">
+
+    <div class="flex-1 fade-in">
+      <h2 class="heading-xl text-primary mb-6 text-center md:text-left whitespace-nowrap" style="font-size: clamp(2.3rem, 5vw, 4rem)">Menú en tu Mesa</h2>
+      <p class="text-on-surface-variant leading-relaxed mb-8">
+        Escaneá el código QR en tu mesa para acceder a nuestra carta completa, llamar al mozo o conectarte a nuestro Wi-Fi.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        {
+          features.map((f) => (
+            <div class="flex items-center gap-2 bg-surface-high px-4 py-2 border border-outline-variant rounded">
+              <span class="text-primary" aria-hidden="true">◈</span>
+              <span class="label-mono text-on-surface text-[11px]">{f.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- QR placeholder -->
+    <div class="flex-1 flex justify-center fade-in">
+      <div class="bg-surface-dim p-8 border-4 border-primary relative">
+        <!-- Esquinas decorativas -->
+        <div class="absolute top-2 left-2 w-5 h-5 border-t-4 border-l-4 border-primary"></div>
+        <div class="absolute top-2 right-2 w-5 h-5 border-t-4 border-r-4 border-primary"></div>
+        <div class="absolute bottom-2 left-2 w-5 h-5 border-b-4 border-l-4 border-primary"></div>
+        <div class="absolute bottom-2 right-2 w-5 h-5 border-b-4 border-r-4 border-primary"></div>
+
+        <!-- QR simulado con grid -->
+        <div class="grid grid-cols-7 gap-1 w-44 h-44">
+          {
+            Array.from({ length: 49 }, (_, i) => (
+              <div
+                class={`w-full aspect-square ${[0,1,2,3,4,5,6,7,13,14,20,21,22,23,24,25,26,27,28,29,35,36,42,43,44,45,46,47,48,8,15,18,30,37].includes(i) ? 'bg-primary' : 'bg-surface-high'}`}
+              />
+            ))
+          }
+        </div>
+        <p class="label-mono text-on-surface-variant text-[10px] text-center mt-4">PRÓXIMAMENTE</p>
+      </div>
+    </div>
+
+  </div>
+</section>

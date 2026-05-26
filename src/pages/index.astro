@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import HeroSection from '../components/HeroSection.astro';
+import HistoriaSection from '../components/HistoriaSection.astro';
+import CervezasSection from '../components/CervezasSection.astro';
+import SucursalesSection from '../components/SucursalesSection.astro';
+import ReservaSection from '../components/ReservaSection.astro';
+import MenuQRSection from '../components/MenuQRSection.astro';
+import FooterSection from '../components/FooterSection.astro';
+---
+
+<BaseLayout>
+  <Nav />
+  <main>
+    <HeroSection />
+    <HistoriaSection />
+    <CervezasSection />
+    <SucursalesSection />
+    <ReservaSection />
+    <MenuQRSection />
+  </main>
+  <FooterSection />
+
+  <script>
+    import('../scripts/scroll-animations');
+  </script>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const videoSrc = `${base}/assets/video1.mp4`;
+---
+
+<section class="py-20 md:py-28 px-4 md:px-16 bg-surface-low relative" id="historia">
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+
+    <div class="flex-1 fade-in">
+      <span class="label-mono text-primary mb-4 block">Desde 2005</span>
+      <h2 class="heading-xl text-primary mb-6">Nuestra Historia</h2>
+      <p class="text-on-surface-variant leading-relaxed mb-4">
+        Pirca se forja en el corazón de Mendoza. Empezamos en un pequeño garaje, impulsados por la pasión de crear cervezas con carácter e espíritu indomable.
+      </p>
+      <p class="text-on-surface-variant leading-relaxed mb-8">
+        Nuestra fábrica no es solo un lugar de producción, es nuestro refugio en la montaña donde la alquimia de malta, lúpulo y agua de deshielo cobra vida cada día.
+      </p>
+      <div class="pirca-divider w-full"></div>
+      <p class="text-on-surface-variant leading-relaxed mt-8">
+        Hoy contamos con tres bares distribuidos en puntos estratégicos de Mendoza. Cada uno con su propio carácter, todos con la misma cerveza.
+      </p>
+    </div>
+
+    <div class="w-full md:w-80 relative overflow-hidden fade-in shrink-0">
+      <video
+        class="w-full h-[30rem] md:h-[400px] object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-label="Video del Bar de Fábrica de Pirca"
+      >
+        <source src={videoSrc} type="video/mp4" />
+      </video>
+    </div>
+
+  </div>
+</section>
